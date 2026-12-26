@@ -15,8 +15,8 @@ LOGIN_URL = os.getenv("LOGIN_URL")
 # TIMESHEET_SELECTOR is no longer needed as screenshot functionality is removed
 # API_PREFIX is no longer needed as we are directly calling the URL
 
-# Define the new URL to fetch timesheet details
-NEW_TIMESHEET_API_URL = "https://online7.timeanywhere.com/novatimeservicesV2/api/16c135d5-ca06-4522-b863-569e1c67c565/timesheetdetail?AccessSeq=1142&EmployeeSeq=26462&StartDate=Tue%20Mar%2001%202022&EndDate=Fri%20Jul%2004%202025&UserSeq=0&CustomDateRange=true&ShowOneMoreDay=false&EmployeeSeqList=&DailyDate=Sun%20Mar%2013%202022&ForceAbsent=false&PolicyGroup="
+# Keep account-specific timesheet API URLs in the local .env file, not in source control.
+NEW_TIMESHEET_API_URL = os.getenv("HISTORICAL_TIMESHEET_API_URL", "").strip()
 
 def sanitize_folder_name(name):
     """Sanitizes a string to be a valid folder name."""
@@ -29,9 +29,13 @@ def sanitize_folder_name(name):
 def login_and_grab_timesheet():
     """
     Logs into the Novatime system, then directly fetches timesheet data
-    from a specified API URL, saves it as JSON and CSV in the current directory.
+    from a locally configured API URL, saves it as JSON and CSV in the current directory.
     Screenshot functionality has been removed.
     """
+    if not NEW_TIMESHEET_API_URL:
+        print("Set HISTORICAL_TIMESHEET_API_URL in your local .env file before running this script.")
+        return
+
     with sync_playwright() as p:
         # Launch a Chromium browser instance in headless mode
         browser = p.chromium.launch(headless=True)
