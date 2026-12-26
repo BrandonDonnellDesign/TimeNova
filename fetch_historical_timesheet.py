@@ -1,5 +1,6 @@
 import os
 import time
+from pathlib import Path
 import csv
 from datetime import datetime
 from playwright.sync_api import sync_playwright
@@ -7,16 +8,16 @@ import json
 import re
 from dotenv import load_dotenv
 
-# --- Load environment variables from .env ---
-load_dotenv()
+# Load this project's .env file regardless of the directory used to launch the script.
+load_dotenv(dotenv_path=Path(__file__).resolve().with_name(".env"))
 NOVATIME_USERNAME = os.getenv("NOVATIME_USERNAME")
 NOVATIME_PASSWORD = os.getenv("NOVATIME_PASSWORD")
 LOGIN_URL = os.getenv("LOGIN_URL")
 # TIMESHEET_SELECTOR is no longer needed as screenshot functionality is removed
 # API_PREFIX is no longer needed as we are directly calling the URL
 
-# Keep account-specific timesheet API URLs in the local .env file, not in source control.
-NEW_TIMESHEET_API_URL = os.getenv("HISTORICAL_TIMESHEET_API_URL", "").strip()
+# The complete historical endpoint is configured locally; never hardcode account-specific URLs here.
+HISTORICAL_TIMESHEET_API_URL = os.getenv("HISTORICAL_TIMESHEET_API_URL", "").strip()
 
 def sanitize_folder_name(name):
     """Sanitizes a string to be a valid folder name."""
@@ -32,7 +33,7 @@ def login_and_grab_timesheet():
     from a locally configured API URL, saves it as JSON and CSV in the current directory.
     Screenshot functionality has been removed.
     """
-    if not NEW_TIMESHEET_API_URL:
+    if not HISTORICAL_TIMESHEET_API_URL:
         print("Set HISTORICAL_TIMESHEET_API_URL in your local .env file before running this script.")
         return
 
@@ -98,7 +99,7 @@ def login_and_grab_timesheet():
             browser.close()
             return
         except Exception as e:
-            print(f"❌ An error occurred while fetching data from the URL: {e}")
+            print(f"❌ An error occurred while fetching historical timesheet data: {e}")
             browser.close()
             return
 
