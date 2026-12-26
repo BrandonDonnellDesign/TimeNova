@@ -66,10 +66,10 @@ def login_and_grab_timesheet():
         # --- New Step: Directly fetch JSON data from the specified API URL ---
         captured_json_data = None
         try:
-            print(f"Attempting to fetch timesheet data from: {NEW_TIMESHEET_API_URL}")
+            print("Attempting to fetch historical timesheet data from the configured API endpoint...")
             # Navigate directly to the API URL. Playwright will fetch its content.
             # Increased timeout for page.goto to 60 seconds (60000 ms)
-            response = page.goto(NEW_TIMESHEET_API_URL, wait_until="domcontentloaded", timeout=60000)
+            response = page.goto(HISTORICAL_TIMESHEET_API_URL, wait_until="domcontentloaded", timeout=60000)
 
             if response and response.ok:
                 # Get the response body as text and parse it as JSON
@@ -87,7 +87,7 @@ def login_and_grab_timesheet():
                 # --- End debugging additions ---
 
             else:
-                print(f"❌ Failed to fetch data from {NEW_TIMESHEET_API_URL}. "
+                print("❌ Failed to fetch historical timesheet data. "
                       f"Status: {response.status if response else 'No response'}")
                 browser.close()
                 return # Exit if data fetching failed
