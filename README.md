@@ -34,7 +34,7 @@ NOVATIME_PASSWORD=your_password
 LOGIN_URL=https://online7.timeanywhere.com/novatime/ewsfunctionkey.aspx?CID=your_company_id
 TIMESHEET_SELECTOR=your_timesheet_selector
 API_PREFIX=https://online7.timeanywhere.com/novatimeservicesV2/api/your_company_id/timesheetdetail
-HISTORICAL_TIMESHEET_API_URL=https://online7.timeanywhere.com/novatimeservicesV2/api/your_company_id/timesheetdetail?your_query_parameters
+HISTORICAL_TIMESHEET_API_URL=https://online7.timeanywhere.com/novatimeservicesV2/api/your_company_id/timesheetdetail?your_date_range_parameters
 INITIAL_SCAN=false
 ```
 
