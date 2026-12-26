@@ -75,3 +75,8 @@ timeCard/
 # Ignore other python files
 .fetch_historical_timesheet.py
 .timecard_previous.py
+.venv/
+venv/
+*.pyc
+historical_timesheet.json
+historical_timesheet.csv
